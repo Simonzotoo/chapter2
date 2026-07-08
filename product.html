@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerald &amp; Gold Kaftan — Chapter 2 Fashion Galore</title>
+<meta name="description" content="Emerald & gold kaftan, hand-finished in Accra by Chapter 2 Fashion Galore. GHS 650 — pay with MoMo or card.">
+<meta property="og:title" content="Emerald & Gold Kaftan — GHS 650">
+<meta property="og:description" content="Hand-finished kaftan by Chapter 2 Fashion Galore, Accra. MoMo & card accepted.">
+<meta property="og:image" content="look-green.jpg">
+<meta property="og:type" content="product">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anim.css">
+<style>
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:5vw;padding:50px 6vw;align-items:start}
+.pd .ph{height:620px}
+.thumbs{display:flex;gap:12px;margin-top:12px}
+.thumbs .ph{height:90px;width:72px;cursor:pointer;opacity:.7}
+.thumbs .ph:hover{opacity:1}
+.pd h1{font-family:'Playfair Display',serif;font-size:34px;font-weight:500}
+.pd .price{font-size:24px;color:var(--terracotta);margin:12px 0 20px;letter-spacing:1px}
+.pd p.desc{font-weight:300;line-height:1.8;margin-bottom:26px}
+.opts{display:flex;gap:14px;margin-bottom:22px}
+.opts select,.opts input{padding:12px;border:1px solid var(--cream2);background:#fff;font-family:'Jost',sans-serif;font-size:15px}
+.note{background:var(--cream2);padding:18px;font-size:14px;line-height:1.7;margin-top:26px}
+.note b{letter-spacing:1px}
+@media(max-width:800px){.pd{grid-template-columns:1fr}.pd .ph{height:auto}.pd .ph img{height:auto;object-fit:contain}.thumbs .ph{height:90px}.thumbs .ph img{height:100%;object-fit:cover}}
+</style>
+</head>
+<body>
+<div class="topbar">FREE DELIVERY IN ACCRA ON ORDERS OVER GHS 500 &nbsp;·&nbsp; WE PAY ATTENTION TO DETAIL</div>
+<nav>
+  <a class="brand" href="index.html">
+    <svg width="46" height="46" viewBox="0 0 440 440"><circle cx="220" cy="220" r="150" fill="none" stroke="#3E2C23" stroke-width="10"/><circle cx="220" cy="220" r="126" fill="none" stroke="#A67C52" stroke-width="4"/><text x="200" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-size="182" fill="#3E2C23">C</text><text x="282" y="282" text-anchor="middle" font-family="Playfair Display,serif" font-size="82" fill="#B5623A">2</text></svg>
+    <span><span class="brand-name">CHAPTER 2</span><br><span class="brand-sub">FASHION GALORE</span></span>
+  </a>
+  <ul>
+    <li><a class="active" href="shop.html">Shop</a></li>
+    <li><a href="index.html#collections">Collections</a></li>
+    <li><a href="bespoke.html">Bespoke</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="bespoke.html">Contact</a></li>
+  </ul>
+  <a class="cart" href="cart.html">🛒<span>0</span></a>
+  <button class="burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="shop.html">Shop</a>
+  <a href="index.html#collections">Collections</a>
+  <a href="bespoke.html">Bespoke</a>
+  <a href="about.html">About</a>
+  <a href="bespoke.html">Contact</a>
+</div>
+
+<div class="pd">
+  <div>
+    <div class="ph"><img id="mainImg" src="look-green.jpg" alt="Emerald and gold kaftan"></div>
+    <div class="thumbs">
+      <div class="ph" onclick="swap('look-green.jpg')"><img src="look-green.jpg" alt="View 1"></div>
+      <div class="ph" onclick="swap('hero-terracotta.jpg')"><img src="hero-terracotta.jpg" alt="View 2"></div>
+      <div class="ph" onclick="swap('bespoke-magenta.jpg')"><img src="bespoke-magenta.jpg" alt="View 3"></div>
+    </div>
+  </div>
+  <div>
+    <div class="tag-cat" style="font-size:12px;letter-spacing:3px;color:var(--bronze);text-transform:uppercase">Kaftans · New arrival</div>
+    <h1>Emerald &amp; gold kaftan</h1>
+    <div class="price">GHS 650</div>
+    <p class="desc">A deep emerald long-sleeve kaftan with a hand-finished gold bib — cut for weddings, engagements, and every room you want to own. Premium woven fabric, breathable lining, finished with the C2 tag.</p>
+    <div class="opts">
+      <select id="size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+      <input id="qty" type="number" value="1" min="1" style="width:80px">
+    </div>
+    <button class="btn btn-dark" onclick="addProduct()">Add to cart</button>
+    <a class="btn btn-line" href="bespoke.html" style="margin-left:12px">Made to measure</a>
+    <details style="margin-top:26px;border:1px solid var(--cream2);background:#fff">
+      <summary style="padding:16px;cursor:pointer;letter-spacing:2px;font-size:13px;text-transform:uppercase">Size guide</summary>
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <tr style="background:var(--cream2);text-align:left"><th style="padding:10px">Size</th><th>Chest (in)</th><th>Shoulder (in)</th><th>Length (in)</th></tr>
+        <tr><td style="padding:10px">S</td><td>36–38</td><td>17</td><td>38</td></tr>
+        <tr style="background:var(--cream)"><td style="padding:10px">M</td><td>39–41</td><td>18</td><td>40</td></tr>
+        <tr><td style="padding:10px">L</td><td>42–44</td><td>19</td><td>42</td></tr>
+        <tr style="background:var(--cream)"><td style="padding:10px">XL</td><td>45–47</td><td>20</td><td>44</td></tr>
+        <tr><td style="padding:10px">XXL</td><td>48–50</td><td>21</td><td>46</td></tr>
+      </table>
+      <p style="padding:12px 16px;font-size:13px;font-weight:300">Between sizes or want a perfect fit? <a href="bespoke.html" style="color:var(--terracotta)">Go bespoke</a> — it's what we do best.</p>
+    </details>
+    <div class="note"><b>PAYMENT &amp; DELIVERY</b><br>Pay with MTN MoMo, Vodafone Cash, or card at checkout (secured by Paystack). Delivery: 1–2 days in Accra, 2–4 days nationwide.</div>
+  </div>
+</div>
+
+<footer>
+  <div class="fbottom"><span>© 2026 CHAPTER 2 FASHION GALORE</span><span>SECURED BY PAYSTACK</span></div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function addProduct(){
+  addToCart({...CATALOG.green, size:document.getElementById('size').value, qty:+document.getElementById('qty').value});
+}
+function swap(src){document.getElementById('mainImg').src=src}
+function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
+</script>
+<script src="anim.js"></script>
+</body>
+</html>

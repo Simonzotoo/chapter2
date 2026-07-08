@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Chapter 2 Fashion Galore</title>
+<meta name="description" content="The story behind Chapter 2 Fashion Galore — bespoke tailoring and ready-to-wear, crafted in Accra, Ghana.">
+<meta property="og:title" content="About — Chapter 2 Fashion Galore">
+<meta property="og:description" content="Bespoke tailoring and ready-to-wear, crafted in Accra. Every great story deserves a new chapter.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="anim.css">
+<style>
+.agrid{display:grid;grid-template-columns:1fr 1.2fr;gap:5vw;align-items:center;padding:50px 6vw}
+.agrid .ph{height:620px}
+.agrid small{letter-spacing:5px;color:var(--terracotta);text-transform:uppercase;font-size:12px}
+.agrid h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;margin:10px 0 18px}
+.agrid p{font-weight:300;line-height:1.9;margin-bottom:18px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.val{background:#fff;padding:30px;border-top:3px solid var(--terracotta)}
+.val h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:500;margin-bottom:8px}
+.val p{font-weight:300;line-height:1.7;font-size:15px}
+.cta{text-align:center;background:var(--espresso);color:var(--cream)}
+.cta h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;margin-bottom:24px}
+@media(max-width:800px){.agrid{grid-template-columns:1fr}.agrid .ph{height:auto}.agrid .ph img{height:auto;object-fit:contain}.values{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="topbar">FREE DELIVERY IN ACCRA ON ORDERS OVER GHS 500 &nbsp;·&nbsp; WE PAY ATTENTION TO DETAIL</div>
+<nav>
+  <a class="brand" href="index.html">
+    <svg width="46" height="46" viewBox="0 0 440 440"><circle cx="220" cy="220" r="150" fill="none" stroke="#3E2C23" stroke-width="10"/><circle cx="220" cy="220" r="126" fill="none" stroke="#A67C52" stroke-width="4"/><text x="200" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-size="182" fill="#3E2C23">C</text><text x="282" y="282" text-anchor="middle" font-family="Playfair Display,serif" font-size="82" fill="#B5623A">2</text></svg>
+    <span><span class="brand-name">CHAPTER 2</span><br><span class="brand-sub">FASHION GALORE</span></span>
+  </a>
+  <ul>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="index.html#collections">Collections</a></li>
+    <li><a href="bespoke.html">Bespoke</a></li>
+    <li><a class="active" href="about.html">About</a></li>
+    <li><a href="bespoke.html">Contact</a></li>
+  </ul>
+  <a class="cart" href="cart.html">🛒<span>0</span></a>
+  <button class="burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="shop.html">Shop</a>
+  <a href="index.html#collections">Collections</a>
+  <a href="bespoke.html">Bespoke</a>
+  <a href="about.html">About</a>
+  <a href="bespoke.html">Contact</a>
+</div>
+
+<div class="hero-lite">
+  <h1>Every stitch tells <em>a story.</em></h1>
+</div>
+
+<div class="agrid">
+  <div class="ph"><img src="look-green.jpg" alt="The designer behind Chapter 2 Fashion Galore"></div>
+  <div>
+    <small>Our story</small>
+    <h2>Why "Chapter 2"?</h2>
+    <p>[Placeholder — replace with the designer's real story] Every wardrobe has a first chapter: the clothes you settled for. Chapter 2 is what comes next — the version of you that walks in tailored, intentional, and impossible to ignore.</p>
+    <p>What began with a single sewing machine and an eye for detail has grown into a fashion house serving clients across Ghana. From hand-finished kaftans and senator sets to full bridal parties, every piece is cut and sewn in our Accra atelier — never mass-produced, always made to be worn proudly.</p>
+    <p>We believe African men deserve clothing that fits the way it was imagined: precisely. That's why every garment that leaves our hands carries the C2 tag — our promise that it was made with pride.</p>
+  </div>
+</div>
+
+<section>
+  <div class="sec-head"><small>What we stand for</small><h2>The C2 promise</h2></div>
+  <div class="values">
+    <div class="val"><h3>Precision fit</h3><p>Measured, cut, and finished for your body — not a mannequin's. Fittings included on every bespoke order.</p></div>
+    <div class="val"><h3>Honest craft</h3><p>Premium fabrics, hand-finished details, and deadlines we actually keep. Your event date is our deadline.</p></div>
+    <div class="val"><h3>Made in Ghana</h3><p>Proudly crafted in Accra, supporting local fabric sellers, apprentices, and the next generation of tailors.</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to start your next chapter?</h2>
+  <a class="btn btn-cream" href="bespoke.html">Book a fitting</a>
+  <a class="btn" style="border:1px solid var(--cream);color:var(--cream);margin-left:12px" href="shop.html">Shop ready-to-wear</a>
+</section>
+
+<footer>
+  <div class="fbottom"><span>© 2026 CHAPTER 2 FASHION GALORE</span><span>SECURED BY PAYSTACK</span></div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
+</script>
+<script src="anim.js"></script>
+</body>
+</html>

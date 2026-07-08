@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2 Fashion Galore — A New Chapter in Ghanaian Fashion</title>
+<meta name="description" content="Bespoke tailoring and ready-to-wear kaftans, senator sets, and occasion wear — crafted in Accra, Ghana. Pay with MoMo or card.">
+<meta property="og:title" content="Chapter 2 Fashion Galore">
+<meta property="og:description" content="Every great story deserves a new chapter. Bespoke tailoring & ready-to-wear, crafted in Accra.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="anim.css">
+<style>
+  :root{
+    --espresso:#3E2C23; --terracotta:#B5623A; --bronze:#A67C52; --cream:#F4EDE1; --cream2:#EDE2D0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--espresso)}
+  .serif{font-family:'Playfair Display',serif}
+  .topbar{background:var(--espresso);color:var(--cream);text-align:center;font-size:13px;letter-spacing:2px;padding:8px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;border-bottom:1px solid var(--cream2)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--espresso)}
+  .brand-name{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:5px}
+  .brand-sub{font-size:10px;letter-spacing:4px;color:var(--bronze)}
+  nav ul{display:flex;gap:32px;list-style:none}
+  nav a{text-decoration:none;color:var(--espresso);font-size:14px;letter-spacing:2px;text-transform:uppercase}
+  nav a:hover{color:var(--terracotta)}
+  .cart{position:relative}
+  .cart span{position:absolute;top:-8px;right:-12px;background:var(--terracotta);color:var(--cream);font-size:10px;border-radius:50%;padding:2px 6px}
+  .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;padding:70px 6vw}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,4.5vw,60px);font-weight:500;line-height:1.15}
+  .hero h1 em{color:var(--terracotta);font-style:italic}
+  .hero p{margin:22px 0 34px;font-size:17px;font-weight:300;line-height:1.7;max-width:46ch}
+  .btn{display:inline-block;padding:14px 34px;letter-spacing:3px;font-size:13px;text-transform:uppercase;text-decoration:none}
+  .btn-dark{background:var(--espresso);color:var(--cream)}
+  .btn-dark:hover{background:var(--terracotta)}
+  .btn-line{border:1px solid var(--espresso);color:var(--espresso);margin-left:14px}
+  .btn-line:hover{border-color:var(--terracotta);color:var(--terracotta)}
+  .ph{background:var(--cream2);overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .hero .ph{height:560px}
+  .strip{display:flex;justify-content:center;gap:6vw;background:var(--espresso);color:var(--cream);padding:16px;font-size:12px;letter-spacing:3px;text-transform:uppercase;flex-wrap:wrap}
+  section{padding:70px 6vw}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head small{letter-spacing:5px;color:var(--terracotta);text-transform:uppercase;font-size:12px}
+  .sec-head h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;margin-top:8px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+  .card .ph{height:340px}
+  .card h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:500;margin:14px 0 4px}
+  .card .price{color:var(--terracotta);letter-spacing:1px;margin-bottom:10px}
+  .card a{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--espresso);text-decoration:underline;text-underline-offset:4px}
+  .bespoke{background:var(--espresso);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+  .bespoke .ph{height:480px}
+  .bespoke small{letter-spacing:5px;color:var(--bronze);text-transform:uppercase;font-size:12px}
+  .bespoke h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;margin:10px 0 18px}
+  .bespoke p{font-weight:300;line-height:1.8;margin-bottom:30px}
+  .btn-cream{background:var(--cream);color:var(--espresso)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .col .ph{height:400px}
+  .col h3{text-align:center;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-top:16px;letter-spacing:2px}
+  .quote{text-align:center;max-width:700px;margin:0 auto}
+  .quote p{font-family:'Playfair Display',serif;font-size:26px;font-style:italic;line-height:1.6}
+  .quote cite{display:block;margin-top:20px;font-style:normal;letter-spacing:3px;font-size:12px;color:var(--bronze);text-transform:uppercase}
+  footer{background:var(--espresso);color:var(--cream);padding:60px 6vw 30px}
+  .fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+  footer h4{letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:16px;color:var(--bronze)}
+  footer a,footer p{color:var(--cream);text-decoration:none;font-weight:300;font-size:14px;line-height:2}
+  .fbottom{border-top:1px solid #54402F;padding-top:20px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:var(--bronze);flex-wrap:wrap;gap:10px}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:6px}
+  .burger span{display:block;width:26px;height:2px;background:var(--espresso);margin:6px 0;transition:.3s}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .mnav{display:none;background:var(--espresso)}
+  .mnav a{display:block;padding:16px 6vw;color:var(--cream);text-decoration:none;letter-spacing:3px;font-size:14px;text-transform:uppercase;border-bottom:1px solid #54402F}
+  @media(min-width:801px){.mnav{display:none!important}}
+  @media(max-width:800px){
+    .hero,.bespoke{grid-template-columns:1fr}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .grid3{grid-template-columns:1fr}
+    .fgrid{grid-template-columns:1fr 1fr}
+    nav ul{display:none}
+    .burger{display:block}
+    .mnav.open{display:block}
+    .hero .ph,.card .ph,.col .ph,.bespoke .ph{height:auto}
+    .hero .ph img,.card .ph img,.col .ph img,.bespoke .ph img{height:auto;object-fit:contain}
+  }
+</style>
+</head>
+<body>
+<div id="introOverlay">
+  <svg width="150" height="150" viewBox="0 0 440 440">
+    <circle cx="220" cy="220" r="150" fill="none" stroke="#3E2C23" stroke-width="6"/>
+    <text class="c2text" x="200" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-size="182" fill="#3E2C23">C</text>
+    <text class="c2text" x="282" y="282" text-anchor="middle" font-family="Playfair Display,serif" font-size="82" fill="#B5623A">2</text>
+  </svg>
+  <div class="iname">CHAPTER 2 — FASHION GALORE</div>
+</div>
+<div class="topbar">FREE DELIVERY IN ACCRA ON ORDERS OVER GHS 500 &nbsp;·&nbsp; WE PAY ATTENTION TO DETAIL</div>
+<nav>
+  <a class="brand" href="#">
+    <svg width="46" height="46" viewBox="0 0 440 440"><circle cx="220" cy="220" r="150" fill="none" stroke="#3E2C23" stroke-width="10"/><circle cx="220" cy="220" r="126" fill="none" stroke="#A67C52" stroke-width="4"/><text x="200" y="285" text-anchor="middle" font-family="Playfair Display,serif" font-size="182" fill="#3E2C23">C</text><text x="282" y="282" text-anchor="middle" font-family="Playfair Display,serif" font-size="82" fill="#B5623A">2</text></svg>
+    <span><span class="brand-name">CHAPTER 2</span><br><span class="brand-sub">FASHION GALORE</span></span>
+  </a>
+  <ul>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="bespoke.html">Bespoke</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="bespoke.html">Contact</a></li>
+  </ul>
+  <a class="cart" href="cart.html">🛒<span>0</span></a>
+  <button class="burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="shop.html">Shop</a>
+  <a href="#collections">Collections</a>
+  <a href="bespoke.html">Bespoke</a>
+  <a href="about.html">About</a>
+  <a href="bespoke.html">Contact</a>
+</div>
+
+<header class="hero">
+  <div>
+    <h1>Every great story deserves <em>a new chapter.</em></h1>
+    <p>Bespoke tailoring and ready-to-wear pieces, crafted in Ghana. African print, streetwear, and occasion wear — made to fit your story.</p>
+    <a class="btn btn-dark" href="shop.html">Shop the collection</a>
+    <a class="btn btn-line" href="bespoke.html">Book a fitting</a>
+  </div>
+  <div class="ph"><img src="hero-terracotta.jpg" alt="Signature terracotta kaftan by Chapter 2"></div>
+</header>
+
+<div class="strip"><span>MTN MoMo</span><span>Vodafone Cash</span><span>Visa / Mastercard</span><span>Nationwide delivery</span></div>
+
+<section id="shop">
+  <div class="sec-head"><small>New arrivals</small><h2>Featured pieces</h2></div>
+  <div class="grid4">
+    <div class="card"><div class="ph"><img src="look-green.jpg" alt="Emerald and gold kaftan"></div><h3>Emerald &amp; gold kaftan</h3><div class="price">GHS 650</div><a href="#">Add to cart</a></div>
+    <div class="card"><div class="ph"><img src="look-magenta.jpg" alt="Magenta two-piece set"></div><h3>Magenta two-piece</h3><div class="price">GHS 600</div><a href="#">Add to cart</a></div>
+    <div class="card"><div class="ph"><img src="look-lilac.jpg" alt="Lilac senator set"></div><h3>Lilac senator set</h3><div class="price">GHS 580</div><a href="#">Add to cart</a></div>
+    <div class="card"><div class="ph"><img src="look-blue.jpg" alt="Sky blue senator set"></div><h3>Sky-blue senator</h3><div class="price">GHS 520</div><a href="#">Add to cart</a></div>
+  </div>
+</section>
+
+<section class="bespoke" id="bespoke">
+  <div>
+    <small>Made to measure</small>
+    <h2>Bespoke tailoring</h2>
+    <p>From boardroom suits to wedding kaftans — share your measurements or book a fitting, and we'll craft a piece that fits no one else but you. Every bespoke garment carries the C2 tag.</p>
+    <a class="btn btn-cream" href="bespoke.html">Start your order on WhatsApp</a>
+  </div>
+  <div class="ph"><img src="bespoke-magenta.jpg" alt="Bespoke magenta kaftan, detail"></div>
+</section>
+
+<section id="collections">
+  <div class="sec-head"><small>Explore</small><h2>Our collections</h2></div>
+  <div class="grid3">
+    <div class="col"><div class="ph"><img src="hero-terracotta.jpg" alt="Occasion wear collection"></div><h3>OCCASION WEAR</h3></div>
+    <div class="col"><div class="ph"><img src="look-green.jpg" alt="Signature kaftans collection"></div><h3>SIGNATURE KAFTANS</h3></div>
+    <div class="col"><div class="ph"><img src="look-blue.jpg" alt="Senator sets collection"></div><h3>SENATOR SETS</h3></div>
+  </div>
+</section>
+
+<section style="padding-bottom:10px">
+  <div class="sec-head"><small>Lookbook</small><h2>Recent work</h2></div>
+</section>
+<div class="lookbook">
+  <div class="li"><img src="hero-terracotta.jpg" alt="Terracotta kaftan" loading="lazy"><div class="cap">Terracotta signature</div></div>
+  <div class="li"><img src="look-green.jpg" alt="Emerald and gold kaftan" loading="lazy"><div class="cap">Emerald &amp; gold</div></div>
+  <div class="li"><img src="look-magenta.jpg" alt="Magenta two-piece" loading="lazy"><div class="cap">Magenta two-piece</div></div>
+  <div class="li"><img src="bespoke-magenta.jpg" alt="Magenta luxe kaftan" loading="lazy"><div class="cap">Magenta luxe</div></div>
+  <div class="li"><img src="look-lilac.jpg" alt="Lilac senator set" loading="lazy"><div class="cap">Lilac senator</div></div>
+  <div class="li"><img src="look-blue.jpg" alt="Sky blue senator set" loading="lazy"><div class="cap">Sky-blue senator</div></div>
+</div>
+
+<section>
+  <div class="quote" id="tqBox">
+    <p id="tqText">"The fit, the fabric, the finish — Chapter 2 made my engagement outfit unforgettable."</p>
+    <cite id="tqCite">— A happy client, Accra</cite>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mtrack">
+    <span>CHAPTER 2 · <em>FASHION GALORE</em> · BESPOKE TAILORING · MADE IN GHANA · A NEW CHAPTER ·&nbsp;</span><span>CHAPTER 2 · <em>FASHION GALORE</em> · BESPOKE TAILORING · MADE IN GHANA · A NEW CHAPTER ·&nbsp;</span>
+  </div>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <h4>Chapter 2 Fashion Galore</h4>
+      <p>Bespoke tailoring &amp; ready-to-wear.<br>Accra, Ghana.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#">New arrivals</a><br><a href="#">Kaftans</a><br><a href="#">Senator sets</a><br><a href="#">Occasion wear</a>
+    </div>
+    <div>
+      <h4>Help</h4>
+      <a href="#">Delivery</a><br><a href="#">Returns</a><br><a href="#">Size guide</a><br><a href="#">FAQ</a>
+    </div>
+    <div>
+      <h4>Connect</h4>
+      <a href="#">Instagram</a><br><a href="#">TikTok</a><br><a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <div class="fbottom"><span>© 2026 CHAPTER 2 FASHION GALORE</span><span>SECURED BY PAYSTACK</span></div>
+</footer>
+<script src="cart.js"></script>
+<script>
+function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
+document.querySelectorAll('#mnav a[href^="#"]').forEach(a=>a.onclick=toggleMenu);
+const QUOTES=[
+  ['"The fit, the fabric, the finish — Chapter 2 made my engagement outfit unforgettable."','— A happy client, Accra'],
+  ['"I sent my measurements on WhatsApp and the kaftan arrived fitting like a glove. Wild."','— A groomsman, Kumasi'],
+  ['"Every compliment I got that day traced back to this tailor. Chapter 2 is the plug."','— A wedding guest, Tema']
+];
+let qi=0;
+setInterval(()=>{
+  const box=document.getElementById('tqBox');
+  box.classList.add('fade');
+  setTimeout(()=>{
+    qi=(qi+1)%QUOTES.length;
+    document.getElementById('tqText').textContent=QUOTES[qi][0];
+    document.getElementById('tqCite').textContent=QUOTES[qi][1];
+    box.classList.remove('fade');
+  },700);
+},6000);
+</script>
+<script src="anim.js"></script>
+</body>
+</html>
