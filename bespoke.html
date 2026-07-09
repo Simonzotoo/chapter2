@@ -88,8 +88,8 @@ form h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;marg
 <script src="cart.js"></script>
 <script>
 function sendWA(f){
-  const t=`Hello Chapter 2! I'd like a bespoke order.%0AName: ${f.name.value}%0APhone: ${f.phone.value}%0AGarment: ${f.garment.value}%0AOccasion: ${f.occasion.value}%0ANotes: ${f.notes.value}`;
-  window.open('https://wa.me/233240754018?text='+t,'_blank');
+  const t=`Hello Chapter 2! I'd like a bespoke order.\nName: ${f.name.value}\nPhone: ${f.phone.value}\nGarment: ${f.garment.value}\nOccasion: ${f.occasion.value}\nNotes: ${f.notes.value}`;
+  window.open('https://wa.me/233240754018?text='+encodeURIComponent(t),'_blank');
   return false;
 }
 function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}

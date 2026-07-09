@@ -51,14 +51,7 @@
     <button data-f="senator">Senator sets</button>
     <button data-f="occasion">Occasion wear</button>
   </div>
-  <div class="grid4" id="grid">
-    <div class="card" data-c="kaftan occasion"><a href="product.html"><div class="ph"><img src="look-green.jpg" alt="Emerald and gold kaftan"></div></a><div class="tag-cat">Kaftan</div><h3>Emerald &amp; gold kaftan</h3><div class="price">GHS 650</div><a href="#" onclick="return addFromShop('green')">Add to cart</a></div>
-    <div class="card" data-c="occasion kaftan"><a href="product.html"><div class="ph"><img src="hero-terracotta.jpg" alt="Terracotta signature kaftan"></div></a><div class="tag-cat">Occasion</div><h3>Terracotta signature</h3><div class="price">GHS 750</div><a href="#" onclick="return addFromShop('terracotta')">Add to cart</a></div>
-    <div class="card" data-c="senator"><a href="product.html"><div class="ph"><img src="look-magenta.jpg" alt="Magenta two-piece"></div></a><div class="tag-cat">Senator</div><h3>Magenta two-piece</h3><div class="price">GHS 600</div><a href="#" onclick="return addFromShop('magenta')">Add to cart</a></div>
-    <div class="card" data-c="senator"><a href="product.html"><div class="ph"><img src="look-lilac.jpg" alt="Lilac senator set"></div></a><div class="tag-cat">Senator</div><h3>Lilac senator set</h3><div class="price">GHS 580</div><a href="#" onclick="return addFromShop('lilac')">Add to cart</a></div>
-    <div class="card" data-c="senator"><a href="product.html"><div class="ph"><img src="look-blue.jpg" alt="Sky blue senator set"></div></a><div class="tag-cat">Senator</div><h3>Sky-blue senator</h3><div class="price">GHS 520</div><a href="#" onclick="return addFromShop('blue')">Add to cart</a></div>
-    <div class="card" data-c="kaftan occasion"><a href="product.html"><div class="ph"><img src="bespoke-magenta.jpg" alt="Magenta luxe kaftan"></div></a><div class="tag-cat">Occasion</div><h3>Magenta luxe kaftan</h3><div class="price">GHS 680</div><a href="#" onclick="return addFromShop('magluxe')">Add to cart</a></div>
-  </div>
+  <div class="grid4" id="grid"></div>
 </section>
 
 <footer>
@@ -68,15 +61,22 @@
 <script src="cart.js"></script>
 <script>
 function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
+function applyFilter(f){
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on', x.dataset.f===f));
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    c.style.display=(f==='all'||c.dataset.c.includes(f))?'':'none';
+  });
+}
 document.querySelectorAll('.filters button').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');
-    const f=b.dataset.f;
-    document.querySelectorAll('#grid .card').forEach(c=>{
-      c.style.display=(f==='all'||c.dataset.c.includes(f))?'':'none';
-    });
-  };
+  b.onclick=()=>applyFilter(b.dataset.f);
+});
+catalogReady.then(() => {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = Object.values(CATALOG).map(p => `
+    <div class="card" data-c="${p.categories.join(' ')}"><a href="product.html?id=${encodeURIComponent(p.id)}"><div class="ph"><img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}"></div></a><div class="tag-cat">${escapeHtml(categoryLabel(p))}</div><h3>${escapeHtml(p.name)}</h3><div class="price">GHS ${p.price}</div><a href="#" onclick="return addFromShop('${p.id}')">Add to cart</a></div>`
+  ).join('');
+  const initialFilter = new URLSearchParams(location.search).get('f');
+  applyFilter(initialFilter || 'all');
 });
 </script>
 <script src="anim.js"></script>

@@ -1,12 +1,21 @@
 const CART_KEY = 'c2cart';
-const CATALOG = {
-  green:      {id:'green',      name:'Emerald & gold kaftan', price:650, img:'look-green.jpg'},
-  terracotta: {id:'terracotta', name:'Terracotta signature',  price:750, img:'hero-terracotta.jpg'},
-  magenta:    {id:'magenta',    name:'Magenta two-piece',     price:600, img:'look-magenta.jpg'},
-  lilac:      {id:'lilac',      name:'Lilac senator set',     price:580, img:'look-lilac.jpg'},
-  blue:       {id:'blue',       name:'Sky-blue senator',      price:520, img:'look-blue.jpg'},
-  magluxe:    {id:'magluxe',    name:'Magenta luxe kaftan',   price:680, img:'bespoke-magenta.jpg'}
-};
+let CATALOG = {};
+const catalogReady = fetch('data/products.json')
+  .then(r => r.json())
+  .then(list => {
+    list.forEach(p => CATALOG[p.id] = p);
+    return CATALOG;
+  })
+  .catch(err => { console.error('Failed to load product catalog', err); return CATALOG; });
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function categoryLabel(p){
+  const c = p.categories && p.categories[0];
+  return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+}
 
 function getCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){ return []; } }
 function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateBadge(); }

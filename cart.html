@@ -103,11 +103,11 @@ function renderCart(){
 }
 function checkoutWA(){
   const c = getCart();
-  const lines = c.map(i => `${i.qty} x ${i.name} (Size ${i.size}) - GHS ${i.price * i.qty}`).join('%0A');
+  const lines = c.map(i => `${i.qty} x ${i.name} (Size ${i.size}) - GHS ${i.price * i.qty}`).join('\n');
   const total = cartTotal();
   const delivery = total >= 500 ? 0 : 30;
-  const msg = `Hello Chapter 2! I'd like to order:%0A${lines}%0ADelivery: GHS ${delivery}%0ATotal: GHS ${total + delivery}`;
-  window.open('https://wa.me/233240754018?text=' + msg, '_blank');
+  const msg = `Hello Chapter 2! I'd like to order:\n${lines}\nDelivery: GHS ${delivery}\nTotal: GHS ${total + delivery}`;
+  window.open('https://wa.me/233240754018?text=' + encodeURIComponent(msg), '_blank');
 }
 function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
 renderCart();

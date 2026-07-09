@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emerald &amp; Gold Kaftan — Chapter 2 Fashion Galore</title>
-<meta name="description" content="Emerald & gold kaftan, hand-finished in Accra by Chapter 2 Fashion Galore. GHS 650 — pay with MoMo or card.">
-<meta property="og:title" content="Emerald & Gold Kaftan — GHS 650">
-<meta property="og:description" content="Hand-finished kaftan by Chapter 2 Fashion Galore, Accra. MoMo & card accepted.">
-<meta property="og:image" content="look-green.jpg">
+<title id="pageTitle">Emerald &amp; Gold Kaftan — Chapter 2 Fashion Galore</title>
+<meta id="metaDesc" name="description" content="Emerald & gold kaftan, hand-finished in Accra by Chapter 2 Fashion Galore. GHS 650 — pay with MoMo or card.">
+<meta id="ogTitle" property="og:title" content="Emerald & Gold Kaftan — GHS 650">
+<meta id="ogDesc" property="og:description" content="Hand-finished kaftan by Chapter 2 Fashion Galore, Accra. MoMo & card accepted.">
+<meta id="ogImage" property="og:image" content="look-green.jpg">
 <meta property="og:type" content="product">
 <link rel="icon" type="image/png" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -57,24 +57,19 @@
 <div class="pd">
   <div>
     <div class="ph"><img id="mainImg" src="look-green.jpg" alt="Emerald and gold kaftan"></div>
-    <div class="thumbs">
-      <div class="ph" onclick="swap('look-green.jpg')"><img src="look-green.jpg" alt="View 1"></div>
-      <div class="ph" onclick="swap('hero-terracotta.jpg')"><img src="hero-terracotta.jpg" alt="View 2"></div>
-      <div class="ph" onclick="swap('bespoke-magenta.jpg')"><img src="bespoke-magenta.jpg" alt="View 3"></div>
-    </div>
   </div>
   <div>
-    <div class="tag-cat" style="font-size:12px;letter-spacing:3px;color:var(--bronze);text-transform:uppercase">Kaftans · New arrival</div>
-    <h1>Emerald &amp; gold kaftan</h1>
-    <div class="price">GHS 650</div>
-    <p class="desc">A deep emerald long-sleeve kaftan with a hand-finished gold bib — cut for weddings, engagements, and every room you want to own. Premium woven fabric, breathable lining, finished with the C2 tag.</p>
+    <div class="tag-cat" id="eyebrow" style="font-size:12px;letter-spacing:3px;color:var(--bronze);text-transform:uppercase">Kaftans · New arrival</div>
+    <h1 id="pName">Emerald &amp; gold kaftan</h1>
+    <div class="price" id="pPrice">GHS 650</div>
+    <p class="desc" id="pDesc">A deep emerald long-sleeve kaftan with a hand-finished gold bib — cut for weddings, engagements, and every room you want to own. Premium woven fabric, breathable lining, finished with the C2 tag.</p>
     <div class="opts">
       <select id="size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select>
       <input id="qty" type="number" value="1" min="1" style="width:80px">
     </div>
     <button class="btn btn-dark" onclick="addProduct()">Add to cart</button>
     <a class="btn btn-line" href="bespoke.html" style="margin-left:12px">Made to measure</a>
-    <details style="margin-top:26px;border:1px solid var(--cream2);background:#fff">
+    <details id="size-guide" style="margin-top:26px;border:1px solid var(--cream2);background:#fff">
       <summary style="padding:16px;cursor:pointer;letter-spacing:2px;font-size:13px;text-transform:uppercase">Size guide</summary>
       <table style="width:100%;border-collapse:collapse;font-size:14px">
         <tr style="background:var(--cream2);text-align:left"><th style="padding:10px">Size</th><th>Chest (in)</th><th>Shoulder (in)</th><th>Length (in)</th></tr>
@@ -86,7 +81,7 @@
       </table>
       <p style="padding:12px 16px;font-size:13px;font-weight:300">Between sizes or want a perfect fit? <a href="bespoke.html" style="color:var(--terracotta)">Go bespoke</a> — it's what we do best.</p>
     </details>
-    <div class="note"><b>PAYMENT &amp; DELIVERY</b><br>Pay with MTN MoMo, Vodafone Cash, or card at checkout (secured by Paystack). Delivery: 1–2 days in Accra, 2–4 days nationwide.</div>
+    <div class="note" id="delivery-info"><b>PAYMENT &amp; DELIVERY</b><br>Pay with MTN MoMo, Vodafone Cash, or card at checkout (secured by Paystack). Delivery: 1–2 days in Accra, 2–4 days nationwide.</div>
   </div>
 </div>
 
@@ -96,10 +91,29 @@
 
 <script src="cart.js"></script>
 <script>
+let product = null;
+catalogReady.then(() => {
+  const productId = new URLSearchParams(location.search).get('id');
+  product = CATALOG[productId] || Object.values(CATALOG)[0];
+  if (!product) return;
+
+  document.getElementById('mainImg').src = product.img;
+  document.getElementById('mainImg').alt = product.name;
+  document.getElementById('eyebrow').textContent = categoryLabel(product);
+  document.getElementById('pName').textContent = product.name;
+  document.getElementById('pPrice').textContent = 'GHS ' + product.price;
+  document.getElementById('pDesc').textContent = product.desc;
+  document.getElementById('pageTitle').textContent = product.name + ' — Chapter 2 Fashion Galore';
+  document.getElementById('metaDesc').setAttribute('content', product.name + ', hand-finished in Accra by Chapter 2 Fashion Galore. GHS ' + product.price + ' — pay with MoMo or card.');
+  document.getElementById('ogTitle').setAttribute('content', product.name + ' — GHS ' + product.price);
+  document.getElementById('ogDesc').setAttribute('content', 'Hand-finished ' + product.name + ' by Chapter 2 Fashion Galore, Accra. MoMo & card accepted.');
+  document.getElementById('ogImage').setAttribute('content', product.img);
+});
+
 function addProduct(){
-  addToCart({...CATALOG.green, size:document.getElementById('size').value, qty:+document.getElementById('qty').value});
+  if (!product) return;
+  addToCart({...product, size:document.getElementById('size').value, qty:+document.getElementById('qty').value});
 }
-function swap(src){document.getElementById('mainImg').src=src}
 function toggleMenu(){document.getElementById('mnav').classList.toggle('open');document.querySelector('.burger').classList.toggle('open')}
 </script>
 <script src="anim.js"></script>

@@ -1,0 +1,71 @@
+[
+    {
+        "id": "green",
+        "name": "Emerald & gold kaftan",
+        "price": 650,
+        "categories": [
+            "kaftan",
+            "occasion"
+        ],
+        "desc": "A deep emerald long-sleeve kaftan with a hand-finished gold bib — cut for weddings, engagements, and every room you want to own. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "look-green.jpg",
+        "featured": true
+    },
+    {
+        "id": "terracotta",
+        "name": "Terracotta signature",
+        "price": 750,
+        "categories": [
+            "occasion",
+            "kaftan"
+        ],
+        "desc": "Our signature terracotta piece — a rich, sun-baked hue cut for occasion wear that photographs as good as it feels. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "hero-terracotta.jpg",
+        "featured": false
+    },
+    {
+        "id": "magenta",
+        "name": "Magenta two-piece",
+        "price": 600,
+        "categories": [
+            "senator"
+        ],
+        "desc": "A bold magenta two-piece senator set, tailored for a sharp silhouette without losing comfort. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "look-magenta.jpg",
+        "featured": true
+    },
+    {
+        "id": "lilac",
+        "name": "Lilac senator set",
+        "price": 580,
+        "categories": [
+            "senator"
+        ],
+        "desc": "A soft lilac senator set for the days you want understated elegance. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "look-lilac.jpg",
+        "featured": true
+    },
+    {
+        "id": "blue",
+        "name": "Sky-blue senator",
+        "price": 520,
+        "categories": [
+            "senator"
+        ],
+        "desc": "A crisp sky-blue senator set, cut clean for everyday occasion wear. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "look-blue.jpg",
+        "featured": true
+    },
+    {
+        "id": "magluxe",
+        "name": "Magenta luxe kaftan",
+        "price": 680,
+        "categories": [
+            "kaftan",
+            "occasion"
+        ],
+        "desc": "An elevated take on our magenta colourway in luxe kaftan form — deeper fabric weight, sharper finishing. Premium woven fabric, breathable lining, finished with the C2 tag.",
+        "img": "bespoke-magenta.jpg",
+        "featured": false
+    }
+]
